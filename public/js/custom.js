@@ -1,17 +1,10 @@
 jQuery( document ).ready(function( $ ) {
-
-
-	"use strict";
-
-
-    
+	"use strict";    
         $(function() {
             $( "#tabs" ).tabs();
         });
 
-
         // Page loading animation
-
         $("#preloader").animate({
             'opacity': '0'
         }, 600, function(){
@@ -174,5 +167,24 @@ jQuery( document ).ready(function( $ ) {
 
             j.preventDefault();
         });
- 
+        
+        // Extract the current page from the URL
+        function getParameterByName(name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, "\\$&");
+            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+            return results ? decodeURIComponent(results[2].replace(/\+/g, " ")) : null;
+        }
+
+        // Set active class for the navigation
+        var parameterValue = getParameterByName('page');
+        
+        if (parameterValue === undefined || parameterValue === null) {
+            $('.home').addClass('active');
+            return;
+        }
+        
+        $('.nav-item').removeClass('active');
+        $('.'+ parameterValue).addClass('active');
 });
