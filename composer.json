@@ -1,0 +1,10 @@
+{
+    "autoload": {
+        "psr-4": {
+            "Config\\": "config/",
+            "App\\Controllers\\": "src/Controllers/",
+            "App\\Models\\": "src/Models/",
+            "App\\Views\\": "src/Views/"
+        }
+    }
+}

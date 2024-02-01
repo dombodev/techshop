@@ -209,6 +209,7 @@
               <ul class="featured-list">
                 <li><a href="#">eCommerce web application with payment processing</a></li>
                 <li><a href="#">Vanilla PHP implementation following MVC pattern</a></li>
+                <li><a href="#">Using Composer as dependency manager, autoloading, custom ENV configurations</a></li>
               </ul>
             </div>
           </div>

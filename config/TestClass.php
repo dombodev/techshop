@@ -4,6 +4,6 @@ class TestClass
 {
     public function test()
     {
-        echo "Testing:";
+        echo "Testing class method...";
     }
 }

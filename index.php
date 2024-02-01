@@ -1,10 +1,19 @@
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use Config\Configuration;
+use Config\TestClass;
+
+Configuration::setEnv('DEV');
+?>
+
 <!-- Header -->
 <?php include('resources/views/includes/header.php'); ?>
-   
+
 <!-- Routing -->
 <?php
-$page = $_GET['page'];
-  if (isset($page)) {
+$page = $_GET['page'] ?? null;
+  if (!is_null($page)) {
     switch($page) {
       case 'cart':
         require_once('resources/views/layouts/cart.php');

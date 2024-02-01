@@ -168,7 +168,12 @@ jQuery( document ).ready(function( $ ) {
             j.preventDefault();
         });
         
-        // Extract the current page from the URL
+        /**
+         * 
+         * @param {string} name 
+         * @param {string} url 
+         * @returns {string} || {null}
+         */
         function getParameterByName(name, url) {
             if (!url) url = window.location.href;
             name = name.replace(/[\[\]]/g, "\\$&");
@@ -177,14 +182,22 @@ jQuery( document ).ready(function( $ ) {
             return results ? decodeURIComponent(results[2].replace(/\+/g, " ")) : null;
         }
 
-        // Set active class for the navigation
-        var parameterValue = getParameterByName('page');
-        
-        if (parameterValue === undefined || parameterValue === null) {
-            $('.home').addClass('active');
-            return;
+        /**
+         * Set the active class for the given page, based on the URL param
+         * @param {string} urlParam 
+         */
+        function setCurrentActivePage(urlParam) {
+            var parameterValue = getParameterByName('page');
+            
+            if (parameterValue === undefined || parameterValue === null) {
+                $('.home').addClass('active');
+                return;
+            }        
+            $('.nav-item').removeClass('active');
+            $('.'+ parameterValue).addClass('active');
         }
         
-        $('.nav-item').removeClass('active');
-        $('.'+ parameterValue).addClass('active');
+        // Set current active class for the navigation
+        setCurrentActivePage(getParameterByName('page'))
+
 });
