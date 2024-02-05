@@ -28,10 +28,11 @@
     <div class="latest-products">
       <div class="container">
         <div class="row">
+        <?php foreach ($products as $key => $product): ?>
           <div class="col-md-4">
             <div class="product-item">
               <div class="thumb-container">
-                <img src="public/images/shoes.jpg" alt="">
+                <img src="<?php echo $product['image']; ?>" alt="">
                 <div class="hover-effect">
                   <div class="hover-content">
                     <ul class="social-icons">
@@ -41,156 +42,19 @@
                 </div>
               </div>
               <div class="down-content">
-                <a href="#"><h4>Hiking Shoes</h4></a>
-                <h6>&euro; 25.75</h6>
-                <p>For going to the top</p>
+                <a href="#"><h4><?php echo $product['name'] ?></h4></a>
+                <h6>&euro; <?php echo $product['price'] ?></h6>
+                <p><?php echo $product['description']; ?> </p>                
                 <ul class="stars">
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
+                  <?php $counter = rand(1,5); for($i=1; $i <= $counter; $i++) {
+                    echo '<li><i class="fa fa-star"></i></li>';
+                   } ?>
                 </ul>
-                <span>Reviews (24)</span>
+                <span><?php echo 'Reviews (' . $product['reviews'].')'; ?></span>
               </div>
             </div>
-          </div>
-          <div class="col-md-4">
-            <div class="product-item">
-              <div class="thumb-container">
-              <a href="#"><img src="public/images/hat.jpg" alt=""></a>
-              <div class="hover-effect">
-                  <div class="hover-content">
-                    <ul class="social-icons">
-                      <li><a href="#"><i class="fa fa-solid fa-cart-plus fa-2x"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div class="down-content">
-                <a href="#"><h4>Furry hat</h4></a>
-                <h6>&euro; 30.25</h6>
-                <p>Keeps you warm</p>
-                <ul class="stars">
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                </ul>
-                <span>Reviews (21)</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="product-item">
-              <div class="thumb-container">
-              <a href="#"><img src="public/images/scarf.jpg" alt=""></a>
-              <div class="hover-effect">
-                  <div class="hover-content">
-                    <ul class="social-icons">
-                      <li><a href="#"><i class="fa fa-solid fa-cart-plus fa-2x"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div class="down-content">
-                <a href="#"><h4>Warm scarf</h4></a>
-                <h6>$20.45</h6>
-                <p>Wrap yourself in cozy elegance</p>
-                <ul class="stars">
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                </ul>
-                <span>Reviews (36)</span>
-              </div>
-            </div>
-          </div>         
-          <div class="col-md-4">
-            <div class="product-item">
-              <div class="thumb-container">
-              <a href="#"><img src="public/images/sweater.jpg" alt=""></a>
-              <div class="hover-effect">
-                  <div class="hover-content">
-                    <ul class="social-icons">
-                      <li><a href="#"><i class="fa fa-solid fa-cart-plus fa-2x"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div class="down-content">
-                <a href="#"><h4>Crewneck sweater</h4></a>
-                <h6>$12.50</h6>
-                <p>"Embrace comfort and style with our Classic Crewneck Sweater.</p>
-                <ul class="stars">
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                </ul>
-                <span>Reviews (16)</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="product-item">
-              <div class="thumb-container">
-              <a href="#"><img src="public/images/decoration_santa.jpg" alt="Decoration Santa"></a>
-              <div class="hover-effect">
-                  <div class="hover-content">
-                    <ul class="social-icons">
-                      <li><a href="#"><i class="fa fa-solid fa-cart-plus fa-2x"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div class="down-content">
-                <a href="#"><h4>Decoration Santa v1</h4></a>
-                <h6>$22.50</h6>
-                <p>Cool interior decoration for the winter</p>
-                <ul class="stars">
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                </ul>
-                <span>Reviews (32)</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="product-item">
-            <div class="thumb-container">
-              <a href="#"><img src="public/images/decoration_santa2.jpg" alt="Decoration Santa 2"></a>
-              <div class="hover-effect">
-                  <div class="hover-content">
-                    <ul class="social-icons">
-                      <li><a href="#"><i class="fa fa-solid fa-cart-plus fa-2x"></i></a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div class="down-content">
-                <a href="#"><h4>Decoration Santa v2</h4></a>
-                <h6>$9.30</h6>
-                <p>Cute Christmas tree toy</p>
-                <ul class="stars">
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                  <li><i class="fa fa-star"></i></li>
-                </ul>
-                <span>Reviews (3)</span>
-              </div>
-            </div>
-          </div>
-
+          </div>          
+        <?php endforeach; ?>
         </div>
       </div>
     </div>

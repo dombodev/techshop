@@ -1,6 +1,8 @@
 <?php
 namespace Config;
 
+use Config\Database;
+
 // define('ROOT_DIR', dirname(__DIR__));
 class Configuration
 {
@@ -35,6 +37,13 @@ class Configuration
             'QA'  => 'test'
         ];
         return $available;
+    }
+
+    public static function devDatabaseInstance(): Database
+    {
+        $database = new Database('localhost', 'ecommerce_user', 'P6=Jb8kKQw!wAhX', 'ecommerce');
+
+        return $database;
     }
 
     /**

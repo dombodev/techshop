@@ -2,6 +2,7 @@
 namespace Config;
 
 use App\Controllers\ProductsController;
+use Config\Database;
 class Router
 {
     /** @var ProductsController $productsController */
@@ -9,9 +10,9 @@ class Router
     public function route()
     {
         $page = $_GET['page'] ?? null;
+        $this->productsController = new ProductsController();
 
         if (!is_null($page)) {
-            $this->productsController = new ProductsController();
             switch($page) {
                 case 'cart':
                     $this->productsController->cart();
@@ -23,17 +24,17 @@ class Router
                     $this->productsController->updateCart();
                     break;
                 case 'add-product':
-                    $this->productsController->addProduct();                    
+                    $this->productsController->addProduct('id');                    
                     break;
                 case 'delete-product':
-                    $this->productsController->deleteProduct();                    
+                    $this->productsController->deleteProduct('id');                    
                     break;            
                 default:
                     header('Location: index.php');
                     exit();
             }
         } else {
-            require_once('resources/views/layouts/home.php');
+            $this->productsController->index();
         }
     }
 
