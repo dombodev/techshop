@@ -1,0 +1,13 @@
+{
+    "autoload": {
+        "psr-4": {
+            "Config\\": "config/",
+            "Config\\Payment\\Interfaces\\": "config/Payment/Interfaces",
+            "Config\\Payment\\": "config/Payment",
+            "App\\Controllers\\": "src/Controllers/",
+            "App\\Models\\": "src/Models/",
+            "App\\Views\\": "src/Views/",
+            "App\\Classes\\": "src/Classes/"
+        }
+    }
+}
