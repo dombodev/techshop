@@ -1,4 +1,5 @@
 <?php
+
 namespace Config\Payment\Interfaces;
 
 interface PaymentProviderInterface

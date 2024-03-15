@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Classes;
 
 use Config\Payment\Interfaces\PaymentProviderInterface;
@@ -8,7 +9,7 @@ class Cart
     private PaymentProviderInterface $paymentProvider;
 
     public function __construct()
-    {   
+    {
         $this->cartInit();
     }
 
@@ -26,16 +27,21 @@ class Cart
             $_SESSION['cart']['items'][$product['id']]['product_total'] = number_format($product['price'], 2, '.', '');
 
             $_SESSION['cart']['cart_quantity_total']++;
-            $_SESSION['cart']['cart_price_total'] += number_format($product['price'], 2, '.', ''); 
+            $_SESSION['cart']['cart_price_total'] += number_format($product['price'], 2, '.', '');
 
             return;
         }
 
         $_SESSION['cart']['items'][$product['id']]['quantity']++;
-        $_SESSION['cart']['items'][$product['id']]['product_total'] = number_format($product['price'] * $_SESSION['cart']['items'][$product['id']]['quantity'], 2, '.', '');
+        $_SESSION['cart']['items'][$product['id']]['product_total'] = number_format(
+            $product['price'] * $_SESSION['cart']['items'][$product['id']]['quantity'],
+            2,
+            '.',
+            ''
+        );
 
         $_SESSION['cart']['cart_quantity_total']++;
-        $_SESSION['cart']['cart_price_total'] += number_format($product['price'], 2, '.', ''); 
+        $_SESSION['cart']['cart_price_total'] += number_format($product['price'], 2, '.', '');
     }
 
     public function update($post)
@@ -46,14 +52,34 @@ class Cart
         if (isset($_SESSION['cart']) && !empty($_SESSION['cart']['items'])) {
             if ($operand == 'minus') {
                 $_SESSION['cart']['cart_quantity_total']--;
-                $_SESSION['cart']['cart_price_total'] -= number_format($_SESSION['cart']['items'][$productId]['price'], 2, '.', '');
+                $_SESSION['cart']['cart_price_total'] -= number_format(
+                    $_SESSION['cart']['items'][$productId]['price'],
+                    2,
+                    '.',
+                    ''
+                );
                 $_SESSION['cart']['items'][$productId]['quantity']--;
-                $_SESSION['cart']['items'][$productId]['product_total'] -= number_format($_SESSION['cart']['items'][$productId]['price'], 2, '.', '');
-            } else if ($operand == 'plus') {
+                $_SESSION['cart']['items'][$productId]['product_total'] -= number_format(
+                    $_SESSION['cart']['items'][$productId]['price'],
+                    2,
+                    '.',
+                    ''
+                );
+            } elseif ($operand == 'plus') {
                 $_SESSION['cart']['cart_quantity_total']++;
-                $_SESSION['cart']['cart_price_total'] += number_format($_SESSION['cart']['items'][$productId]['price'], 2, '.', '');
+                $_SESSION['cart']['cart_price_total'] += number_format(
+                    $_SESSION['cart']['items'][$productId]['price'],
+                    2,
+                    '.',
+                    ''
+                );
                 $_SESSION['cart']['items'][$productId]['quantity']++;
-                $_SESSION['cart']['items'][$productId]['product_total'] += number_format($_SESSION['cart']['items'][$productId]['price'], 2, '.', '');                
+                $_SESSION['cart']['items'][$productId]['product_total'] += number_format(
+                    $_SESSION['cart']['items'][$productId]['price'],
+                    2,
+                    '.',
+                    ''
+                );
             }
             return $_SESSION;
         }
@@ -63,31 +89,37 @@ class Cart
     {
         $productId = $post['product_id'];
 
-        if (isset($_SESSION['cart']) &&
+        if (
+            isset($_SESSION['cart']) &&
             !empty($_SESSION['cart']['items']) &&
             array_key_exists($productId, $_SESSION['cart']['items'])
         ) {
-            $_SESSION['cart']['cart_quantity_total'] =  $_SESSION['cart']['cart_quantity_total'] - $_SESSION['cart']['items'][$productId]['quantity'];
-            $_SESSION['cart']['cart_price_total'] = $_SESSION['cart']['cart_price_total'] - ($_SESSION['cart']['items'][$productId]['price'] * $_SESSION['cart']['items'][$productId]['quantity']);
+            $_SESSION['cart']['cart_quantity_total'] =
+                $_SESSION['cart']['cart_quantity_total'] - $_SESSION['cart']['items'][$productId]['quantity'];
+
+            $_SESSION['cart']['cart_price_total'] =
+                $_SESSION['cart']['cart_price_total'] - (
+                    $_SESSION['cart']['items'][$productId]['price'] * $_SESSION['cart']['items'][$productId]['quantity']
+                );
 
             unset($_SESSION['cart']['items'][$productId]);
-            
+
             return $_SESSION;
         }
         return json_encode(['error' => 'unknown product identifier']);
     }
-    
+
     /**
      * Init the cart quantity/price totals
      */
     protected function cartInit()
     {
-        if (!isset($_SESSION['cart'])) {            
+        if (!isset($_SESSION['cart'])) {
             $_SESSION['cart']['cart_price_total'] = 0;
             $_SESSION['cart']['cart_quantity_total'] = 0;
-        }   
+        }
     }
-    
+
     /**
      * Cart checkout
      */
@@ -96,6 +128,11 @@ class Cart
         $this->paymentProvider = $provider;
     }
     
+    public function getPaymentProvider()
+    {
+        return $this->paymentProvider->getPaymentProvider();
+    }
+
     public function getPaymentProvider()
     {
         return $this->paymentProvider->getPaymentProvider();

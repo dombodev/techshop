@@ -22,7 +22,7 @@ async function initialize() {
       const paymentElementOptions = {
         layout: "tabs",
       };
-    
+
       const paymentElement = elements.create("payment", paymentElementOptions);
       paymentElement.mount("#payment-element");
     } catch (error) {

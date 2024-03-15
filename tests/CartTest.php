@@ -1,5 +1,8 @@
 <?php
+
 declare(strict_types=1);
+
+namespace App\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestDox;
@@ -21,7 +24,7 @@ final class CartTest extends TestCase
     #[TestDox('Test post array is passed')]
     public function testUpdate(array $post)
     {
-        // Check if the post array is passed        
+        // Check if the post array is passed
         $this->assertIsArray($post);
 
         // Contains the proper keys
@@ -30,7 +33,8 @@ final class CartTest extends TestCase
 
         // Check the post array data values
         $this->assertTrue(strlen($post['operand']) > 0 ? true : false, 'Operand should not be empty');
-        $this->assertTrue(isset($post['id']) && $post['id'] > 0 ? true : false, 'Product ID should not be empty or negative');        
+        $this->assertTrue(isset($post['id']) && $post['id'] > 0 ? true :
+            false, 'Product ID should not be empty or negative');
     }
 
     #[DataProvider('postProvider')]
@@ -44,12 +48,17 @@ final class CartTest extends TestCase
         $this->assertArrayHasKey('id', $post);
 
         // Check the post id is passed
-        $this->assertTrue(isset($post['id']) && $post['id'] > 0 ? true : false, 'Product ID should not be empty or negative');   
+        $this->assertTrue(isset($post['id']) && $post['id'] > 0 ? true :
+            false, 'Product ID should not be empty or negative');
     }
 
     public function testSetPaymentProvider()
     {
-        $this->assertInstanceOf(PaymentProviderInterface::class, $this->paymentProvider, 'Payment provider should be an instance of PaymentProviderInterface');
+        $this->assertInstanceOf(
+            PaymentProviderInterface::class,
+            $this->paymentProvider,
+            'Payment provider should be an instance of PaymentProviderInterface'
+        );
     }
 
     /**
