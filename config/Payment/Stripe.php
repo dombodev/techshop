@@ -1,7 +1,9 @@
-<?php 
+<?php
+
 namespace Config\Payment;
+
 use Config\Payment\Interfaces\PaymentProviderInterface;
-// use Config\Interfaces\PaymentProviderInterface;
+
 class Stripe implements PaymentProviderInterface
 {
     private string $privateKey;
@@ -14,7 +16,7 @@ class Stripe implements PaymentProviderInterface
         // or in a private script that does not publicly expose the source code.
 
         // This is your test secret API key.
-        $this->privateKey = 'YOUR_PRIVATE_KEY_HERE';        
+        $this->privateKey = 'YOUR_PRIVATE_KEY_HERE';
     }
 
     public function getProviderCredentials()
@@ -41,5 +43,4 @@ class Stripe implements PaymentProviderInterface
     {
         return $this->paymentIntentSecretKey;
     }
-
 }

@@ -1,4 +1,5 @@
 <?php
+
 namespace Config;
 
 class Database
@@ -10,7 +11,8 @@ class Database
     private $charset;
     private $pdo;
 
-    public function __construct($host, $username, $password, $database, $charset = 'utf8') {
+    public function __construct($host, $username, $password, $database, $charset = 'utf8')
+    {
         $this->host = $host;
         $this->username = $username;
         $this->password = $password;
@@ -23,7 +25,8 @@ class Database
     /**
      * Connect to the database or fail
      */
-    private function connect() {
+    private function connect()
+    {
         $dsn = "mysql:host={$this->host};dbname={$this->database};charset={$this->charset}";
 
         try {
@@ -39,7 +42,8 @@ class Database
      * @param string $sql query
      * @param array $params extra parameters
      */
-    public function query($sql, $params = []) {
+    public function query($sql, $params = [])
+    {
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($params);
 

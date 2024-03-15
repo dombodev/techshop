@@ -1,5 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
+namespace App\Tests;
+
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
@@ -7,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 final class ConfigurationTest extends TestCase
 {
     #[DataProvider('getEnvironments')]
-    #[TestDox('Test available environments array is passed')]    
+    #[TestDox('Test available environments array is passed')]
     public function testSetEnv(array $environments)
     {
         // Test available environments array is passed
@@ -30,7 +34,5 @@ final class ConfigurationTest extends TestCase
                 ['DEV'   => 'development', 'LIVE'  => 'production', 'QA'  => 'test']
             ]
         ];
-        
     }
-    
 }

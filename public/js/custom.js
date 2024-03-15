@@ -1,5 +1,5 @@
 jQuery( document ).ready(function( $ ) {
-	"use strict";    
+	"use strict";
         $(function() {
             $( "#tabs" ).tabs();
         });
@@ -12,7 +12,7 @@ jQuery( document ).ready(function( $ ) {
                 $("#preloader").css("visibility", "hidden").fadeOut();
             }, 300);
         });
-        
+
 
         $(window).scroll(function() {
           var scroll = $(window).scrollTop();
@@ -129,13 +129,13 @@ jQuery( document ).ready(function( $ ) {
            // fade:true,
             draggable:false,
             prevArrow:'<button class="PrevArrow"></button>',
-            nextArrow:'<button class="NextArrow"></button>', 
+            nextArrow:'<button class="NextArrow"></button>',
         });
 
         $('.filters ul li').click(function(){
         $('.filters ul li').removeClass('active');
         $(this).addClass('active');
-          
+
           var data = $(this).attr('data-filter');
           $grid.isotope({
             filter: data
@@ -167,11 +167,11 @@ jQuery( document ).ready(function( $ ) {
 
             j.preventDefault();
         });
-        
+
         /**
          * Extract the url parameters
-         * @param {string} name 
-         * @param {string} url 
+         * @param {string} name
+         * @param {string} url
          * @returns {string} || {null}
          */
         function getParameterByName(name, url) {
@@ -184,19 +184,19 @@ jQuery( document ).ready(function( $ ) {
 
         /**
          * Set the active class for the given page, based on the URL param
-         * @param {string} urlParam 
+         * @param {string} urlParam
          */
         function setCurrentActivePage(urlParam) {
             var parameterValue = getParameterByName('page');
-            
+
             if (parameterValue === undefined || parameterValue === null) {
                 $('.home').addClass('active');
                 return;
-            }        
+            }
             $('.nav-item').removeClass('active');
             $('.'+ parameterValue).addClass('active');
         }
-        
+
         // Trigger set current active class for the navigation
         setCurrentActivePage(getParameterByName('page'))
 
@@ -263,7 +263,7 @@ jQuery( document ).ready(function( $ ) {
          *  Set Modal data attributes on.show
         */
         $('#exampleModal').on('show.bs.modal', function(e) {
-            $('#delete-item').attr('delete-item', $(e.relatedTarget).data("bsId")); 
+            $('#delete-item').attr('delete-item', $(e.relatedTarget).data("bsId"));
         });
 
         /**
@@ -279,13 +279,13 @@ jQuery( document ).ready(function( $ ) {
                 },
                 dataType: "json"
             })
-            .done(function(data, textStatus, jqXHR) { 
+            .done(function(data, textStatus, jqXHR) {
                 // UI update values
                 $('.counter').text(data.cart.cart_quantity_total);
                 $('.cart_price_total strong').text(Math.round(data.cart.cart_price_total * 100) / 100);
 
                 $('.row #product_'+product_id).remove(); // UI update removed product
-                
+
                 $('#exampleModal').modal('toggle');
             })
             .fail(function(jqXHR, textStatus, errorThrown) {

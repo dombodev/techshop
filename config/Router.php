@@ -1,9 +1,10 @@
 <?php
+
 namespace Config;
 
 use App\Controllers\ProductsController;
-use Config\Database;
 use App\Classes\Cart;
+
 class Router
 {
     /** @var ProductsController $productsController */
@@ -26,25 +27,25 @@ class Router
 
             $requestAction = htmlspecialchars($queryString['action'], ENT_QUOTES, 'UTF-8');
             switch ($requestAction) {
-                case 'add-product': 
+                case 'add-product':
                     echo $this->productsController->addProduct();
                     break;
                 case 'update-cart':
                     echo $this->productsController->updateCart();
                     break;
                 case 'delete-product':
-                    echo $this->productsController->deleteProduct();                    
-                    break;   
-                default: 
+                    echo $this->productsController->deleteProduct();
+                    break;
+                default:
                     http_response_code(404);
-                    exit();                    
-            }            
+                    exit();
+            }
         } else {
             include('resources/views/includes/header.php'); // header inc
-            
+
             $page = $_GET['page'] ?? null;
             if (!is_null($page)) {
-                switch($page) {
+                switch ($page) {
                     case 'cart':
                         $this->productsController->cart();
                         break;
@@ -64,11 +65,8 @@ class Router
             } else {
                 $this->productsController->index();
             }
-    
+
             include('resources/views/includes/footer.php'); // footer inc
         }
-
-        
     }
-
 }

@@ -1,11 +1,12 @@
 <?php
+
 namespace App\Views;
 
 class ProductView
 {
     private array $data;
     private string $view;
-    public function __construct(string $view, array $data=[])
+    public function __construct(string $view, array $data = [])
     {
         $this->view = $view;
         $this->data = $data;
@@ -16,13 +17,13 @@ class ProductView
     private function renderView($view, $data)
     {
         switch ($view) {
-            case 'home' : 
+            case 'home':
                 require_once('resources/views/layouts/home.php');
                 break;
-            case 'cart': 
+            case 'cart':
                 require_once('resources/views/layouts/cart.php');
                 break;
-            case 'checkout': 
+            case 'checkout':
                 require_once('resources/views/layouts/checkout.php');
                 break;
             default:
@@ -30,6 +31,4 @@ class ProductView
                 break;
         }
     }
-
-
 }

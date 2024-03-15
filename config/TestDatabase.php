@@ -1,4 +1,5 @@
 <?php
+
 namespace Config;
 
 class TestDatabase extends Database
@@ -10,7 +11,8 @@ class TestDatabase extends Database
     private $charset;
     private $pdo;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->host = 'localhost';
         $this->username = 'ecommerce_user';
         $this->password = 'P6=Jb8kKQw!wAhX';

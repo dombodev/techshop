@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Controllers;
 
 use App\Models\Product;
@@ -14,7 +15,7 @@ class ProductsController
 {
     private Product $product;
     private Database $database;
-    private PaymentProviderInterface $paymentProvider;    
+    private PaymentProviderInterface $paymentProvider;
     private Cart $cart;
 
     public function __construct(Cart $cart)
@@ -35,27 +36,23 @@ class ProductsController
     public function addProduct()
     {
         $this->cart->add($_POST['product']);
-        
+
         return json_encode($_SESSION);
     }
-    
 
     public function updateCart()
     {
         return json_encode($this->cart->update($_POST));
-    }   
+    }
 
-    
     public function deleteProduct()
     {
         return json_encode($this->cart->delete($_POST));
     }
 
-
     public function cart(): ProductView
     {
         return new ProductView('cart');
-
     }
 
     public function paypalCheckout()
@@ -75,27 +72,32 @@ class ProductsController
 
         $stripePrivateKey = $this->cart->getPaymentProvider()->getPrivateKey();
         $stripeSDK = new \Stripe\StripeClient($stripePrivateKey);
+            $stripeSDK = new \Stripe\StripeClient($stripePrivateKey);
 
-        try {            
+
+        try {
             // default min value for {amount} is 500 cents
-            $amount = $this->cart->getCart()['cart']['cart_price_total'] * 100  <= 0 ? 500 : $this->cart->getCart()['cart']['cart_price_total'] * 100;
+            $amount = $this->cart->getCart()['cart']['cart_price_total'] * 100  <= 0 ? 500 :
+                $this->cart->getCart()['cart']['cart_price_total'] * 100;
 
             // Create a PaymentIntent with amount and currency
             $paymentIntent = $stripeSDK->paymentIntents->create([
                 'amount' => (int) $amount,
                 'currency' => 'eur',
-                // In the latest version of the API, specifying the `automatic_payment_methods` parameter is optional because Stripe enables its functionality by default.
+                // In the latest version of the API, specifying the `automatic_payment_methods` parameter is optional
+                // because Stripe enables its functionality by default.
                 'automatic_payment_methods' => [
                     'enabled' => true,
                 ],
             ]);
-            
-            $this->cart->getPaymentProvider()->setPaymentIntentSecretKey($paymentIntent->client_secret); // clientSecret for stripe.js
+
+            // clientSecret for stripe.js
+            $this->cart->getPaymentProvider()->setPaymentIntentSecretKey($paymentIntent->client_secret);
         } catch (\Error $e) {
             http_response_code(500);
             echo json_encode(['error' => $e->getMessage()]);
         }
-        
+
         return new ProductView('checkout', [
             'cartObj' => $this->cart
         ]);
@@ -105,6 +107,4 @@ class ProductsController
     {
         $this->cart->paymentCompleted();
     }
-
-
 }

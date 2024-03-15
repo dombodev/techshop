@@ -1,7 +1,9 @@
-<?php 
+<?php
+
 namespace Config\Payment;
+
 use Config\Payment\Interfaces\PaymentProviderInterface;
-// use Config\Interfaces\PaymentProviderInterface;
+
 class Paypal implements PaymentProviderInterface
 {
     private string $clientID;
@@ -36,7 +38,7 @@ class Paypal implements PaymentProviderInterface
         $response = curl_exec($ch);
         $responseArr = json_decode($response, true);
         $accessToken = $responseArr['access_token'];
-        
+
         curl_close($ch);
         return $responseArr['access_token'];
     }
@@ -58,6 +60,4 @@ class Paypal implements PaymentProviderInterface
     {
         return $this;
     }
-
-
 }

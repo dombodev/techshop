@@ -27,8 +27,8 @@
     <!-- Products -->
     <div class="latest-products">
       <div class="container">
-        <div class="row">        
-        <?php foreach ($data as $key => $product): ?>
+        <div class="row">
+        <?php foreach ($data as $key => $product) : ?>
           <div class="col-md-4">
             <div class="product-item">
               <div class="thumb-container">
@@ -47,30 +47,33 @@
               </div>
               <div class="down-content">
                 <a href="#"><h4><?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?></h4></a>
-                <h6>&euro; <?php echo number_format(htmlspecialchars($product['price'], ENT_QUOTES, 'UTF-8'), 2, '.', ','); ?></h6>
-                <p><?php echo htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8'); ?> </p>                
+                <h6>&euro;
+                  <?php echo number_format(htmlspecialchars($product['price'], ENT_QUOTES, 'UTF-8'), 2, '.', ','); ?>
+                </h6>
+                <p><?php echo htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8'); ?> </p>
                 <ul class="stars">
-                  <?php $counter = rand(1,5); for($i=1; $i <= $counter; $i++) {
-                    echo '<li><i class="fa fa-star"></i></li>';
-                   } ?>
+                  <?php $counter = rand(1, 5); for ($i = 1; $i <= $counter; $i++) {
+                        echo '<li><i class="fa fa-star"></i></li>';
+                  } ?>
                 </ul>
-                <span><?php echo 'Reviews (' . $product['reviews'].')'; ?></span>
+                <span><?php echo 'Reviews (' . $product['reviews'] . ')'; ?></span>
               </div>
             </div>
-          </div>          
+          </div>
         <?php endforeach; ?>
         </div>
       </div>
     </div>
 
     <!-- Toast popup -->
-    <div id="liveToast" class="toast position-fixed bottom-0 end-0 p-1 border-0 bg-success bg-gradient" role="alert" aria-live="assertive" aria-atomic="true">
-          <div class="toast-body text-success text-white">
-            Item added to cart successfully!
-          </div>
+    <div id="liveToast" class="toast position-fixed bottom-0 end-0 p-1 border-0 bg-success bg-gradient"
+     role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-body text-success text-white">
+          Item added to cart successfully!
         </div>
-<!-- Products End-->
+      </div>
 
+<!-- Products End-->
     <div class="best-features">
       <div class="container">
         <div class="row">
@@ -80,14 +83,18 @@
             </div>
           </div>
           <div class="col-md-6">
-            <div class="left-content">            
+            <div class="left-content">
               <ul class="featured-list">
                 <li><a href="#">eCommerce web application with payment processing</a></li>
                 <li><a href="#">Vanilla PHP implementation following MVC pattern</a></li>
                 <li><a href="#">Using Composer as dependency manager, autoloading, custom ENV configurations</a></li>
-                <li><a href="#">Utilizing SESSION, Dependency Injection, SOLID Principles,  Routing with single access point</a></li>
+                <li><a href="#">Utilizing SESSION, Dependency Injection, SOLID Principles,
+                   Routing with single access point,
+                   PHPCS, PHPUnit
+                </a></li>
                 <li><a href="#">Paypal API Payments Integration</a></li>
                 <li><a href="#">Stripe API Payments Integration</a></li>
+                <li><a href="#"></a></li>
               </ul>
             </div>
           </div>

@@ -1,9 +1,9 @@
 <?php
+
 namespace Config;
 
 use Config\Database;
 
-// define('ROOT_DIR', dirname(__DIR__));
 class Configuration
 {
     protected static string $environment;
@@ -49,7 +49,7 @@ class Configuration
         if (!array_key_exists($environment, self::environments())) {
             throw new \Exception('Invalid environment');
         }
-        
+
         self::$environment = $environment;
         if (self::$environment == 'DEV' || self::$environment == 'QA') {
             self::errorReporting(true);
@@ -72,5 +72,4 @@ class Configuration
             session_destroy();
         }
     }
-
 }
