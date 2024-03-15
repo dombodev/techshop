@@ -127,11 +127,6 @@ class Cart
     {
         $this->paymentProvider = $provider;
     }
-    
-    public function getPaymentProvider()
-    {
-        return $this->paymentProvider->getPaymentProvider();
-    }
 
     public function getPaymentProvider()
     {

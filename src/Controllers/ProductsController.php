@@ -101,26 +101,27 @@ class ProductsController
         $stripePrivateKey = $this->cart->getPaymentProvider()->getPrivateKey();
         $stripeSDK = new \Stripe\StripeClient($stripePrivateKey);
 
-        try {            
+        try {
             // default min value for {amount} is 500 cents
-            $amount = $this->cart->getCart()['cart']['cart_price_total'] * 100  <= 0 ? 500 : $this->cart->getCart()['cart']['cart_price_total'] * 100;
+            $amount = $this->cart->getCart()['cart']['cart_price_total'] * 100  <= 0 ? 500 :
+                $this->cart->getCart()['cart']['cart_price_total'] * 100;
 
             // Create a PaymentIntent with amount and currency
             $paymentIntent = $stripeSDK->paymentIntents->create([
                 'amount' => (int) $amount,
                 'currency' => 'eur',
-                // In the latest version of the API, specifying the `automatic_payment_methods` parameter is optional because Stripe enables its functionality by default.
                 'automatic_payment_methods' => [
                     'enabled' => true,
                 ],
             ]);
-            
-            $this->cart->getPaymentProvider()->setPaymentIntentSecretKey($paymentIntent->client_secret); // clientSecret for stripe.js
+
+             // clientSecret for stripe.js
+            $this->cart->getPaymentProvider()->setPaymentIntentSecretKey($paymentIntent->client_secret);
         } catch (\Error $e) {
             http_response_code(500);
             echo json_encode(['error' => $e->getMessage()]);
         }
-        
+
         return new ProductView('checkout', [
             'cartObj' => $this->cart
         ]);
