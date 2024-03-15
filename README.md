@@ -61,6 +61,8 @@
 * [![Bootstrap][Bootstrap.com]][Bootstrap-url]
 * [![Javascript][JavaScript.org]][JavaScript-url]
 * [![JQuery][JQuery.com]][JQuery-url]
+* [![PayPal][Paypal.com]][Paypal-url]
+* [![Stripe][Stripe.com]][Stripe-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -108,3 +110,7 @@ The project ...
 [JQuery-url]: https://jquery.com 
 [JavaScript.org]: https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black
 [JavaScript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+[Paypal.com]: https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white
+[Paypal-url]: https://paypal.com
+[Stripe.com]: https://img.shields.io/badge/Stripe-626CD9?style=for-the-badge&logo=Stripe&logoColor=white
+[Stripe-url]: https://stripe.com
