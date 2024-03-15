@@ -41,11 +41,6 @@
       <div class="col-md-4">
         <!-- Set up a container element for the button -->
         <div id="paypal-button-container"></div>
-        
-        <!-- Paypal -->
-        <?php if ($data['cartObj']->getPaymentProvider() instanceof \Config\Payment\Paypal ): ?>
-          <?php if (isset($_SESSION['cart']['items']) && !empty($_SESSION['cart']['items'])): ?>
-
         <!-- Paypal -->
         <?php if ($data['cartObj']->getPaymentProvider() instanceof \Config\Payment\Paypal) : ?>
             <?php if (isset($_SESSION['cart']['items']) && !empty($_SESSION['cart']['items'])) : ?>
