@@ -95,6 +95,11 @@ class Cart
     {
         $this->paymentProvider = $provider;
     }
+    
+    public function getPaymentProvider()
+    {
+        return $this->paymentProvider->getPaymentProvider();
+    }
 
     /**
      * Get payment provider credentials

@@ -54,5 +54,10 @@ class Paypal implements PaymentProviderInterface
         ];
     }
 
+    public function getPaymentProvider()
+    {
+        return $this;
+    }
+
 
 }

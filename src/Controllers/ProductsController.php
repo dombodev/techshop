@@ -6,6 +6,7 @@ use App\Views\ProductView;
 use Config\Database;
 use Config\TestDatabase;
 use App\Classes\Cart;
+use Config\Payment\Interfaces\PaymentProviderInterface;
 use Config\Payment\Paypal;
 use Config\Payment\Stripe;
 
@@ -13,8 +14,7 @@ class ProductsController
 {
     private Product $product;
     private Database $database;
-
-    /** @var Cart $cart */
+    private PaymentProviderInterface $paymentProvider;    
     private Cart $cart;
 
     public function __construct(Cart $cart)
@@ -60,8 +60,8 @@ class ProductsController
 
     public function paypalCheckout()
     {
-        $paymentProvider = new Paypal();
-        $this->cart->setPaymentProvider($paymentProvider);
+        $this->paymentProvider = new Paypal();
+        $this->cart->setPaymentProvider($this->paymentProvider);
 
         return new ProductView('checkout', [
             'cartObj' => $this->cart
@@ -70,9 +70,32 @@ class ProductsController
 
     public function stripeCheckout()
     {
-        $paymentProvider = new Stripe();
-        $this->cart->setPaymentProvider($paymentProvider);
+        $this->paymentProvider = new Stripe();
+        $this->cart->setPaymentProvider($this->paymentProvider);
 
+        $stripePrivateKey = $this->cart->getPaymentProvider()->getPrivateKey();
+        $stripeSDK = new \Stripe\StripeClient($stripePrivateKey);
+
+        try {            
+            // default min value for {amount} is 500 cents
+            $amount = $this->cart->getCart()['cart']['cart_price_total'] * 100  <= 0 ? 500 : $this->cart->getCart()['cart']['cart_price_total'] * 100;
+
+            // Create a PaymentIntent with amount and currency
+            $paymentIntent = $stripeSDK->paymentIntents->create([
+                'amount' => (int) $amount,
+                'currency' => 'eur',
+                // In the latest version of the API, specifying the `automatic_payment_methods` parameter is optional because Stripe enables its functionality by default.
+                'automatic_payment_methods' => [
+                    'enabled' => true,
+                ],
+            ]);
+            
+            $this->cart->getPaymentProvider()->setPaymentIntentSecretKey($paymentIntent->client_secret); // clientSecret for stripe.js
+        } catch (\Error $e) {
+            http_response_code(500);
+            echo json_encode(['error' => $e->getMessage()]);
+        }
+        
         return new ProductView('checkout', [
             'cartObj' => $this->cart
         ]);

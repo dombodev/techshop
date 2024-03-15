@@ -47,6 +47,10 @@
 
 ![Screenshot](public/images/screenshots/img8.png)
 
+![Screenshot](public/images/screenshots/img9.png)
+
+![Screenshot](public/images/screenshots/img10.png)
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
@@ -57,6 +61,8 @@
 * [![Bootstrap][Bootstrap.com]][Bootstrap-url]
 * [![Javascript][JavaScript.org]][JavaScript-url]
 * [![JQuery][JQuery.com]][JQuery-url]
+* [![PayPal][Paypal.com]][Paypal-url]
+* [![Stripe][Stripe.com]][Stripe-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -82,6 +88,7 @@ The project ...
 2. Use database.sql to create the simple DB table with the required structure and create some records in it
 3. Run your local server in the app root directory
 4. Run composer dump-autolad, so we can use the composer's autoloader for our classes
+5. Using Paypal or Stripe needs your account private keys to be setted in the corresponding Classes into Payment folder
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -103,3 +110,7 @@ The project ...
 [JQuery-url]: https://jquery.com 
 [JavaScript.org]: https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black
 [JavaScript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+[Paypal.com]: https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white
+[Paypal-url]: https://paypal.com
+[Stripe.com]: https://img.shields.io/badge/Stripe-626CD9?style=for-the-badge&logo=Stripe&logoColor=white
+[Stripe-url]: https://stripe.com
