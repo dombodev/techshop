@@ -102,12 +102,11 @@
                 <li><a href="#">Vanilla PHP implementation following MVC pattern</a></li>
                 <li><a href="#">Using Composer as dependency manager, autoloading, custom ENV configurations</a></li>
                 <li><a href="#">Utilizing SESSION, Dependency Injection, SOLID Principles,
-                   Routing with single access point,
-                   PHPCS, PHPUnit
+                   Routing with single access point
                 </a></li>
                 <li><a href="#">Paypal API Payments Integration</a></li>
                 <li><a href="#">Stripe API Payments Integration</a></li>
-                <li><a href="#"></a></li>
+                <li><a href="#">Utilizing PHPcs, PHPUnit, PHPStan</a></li>
               </ul>
             </div>
           </div>
