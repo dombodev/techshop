@@ -18,7 +18,16 @@
     <!-- Additional CSS Files -->
     <link rel="stylesheet" href="public/css/templatemo-sixteen.css">
     <link rel="stylesheet" href="public/css/owl.css">
+
+  <!-- Additional Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="public/js/custom.js"></script>
+    <script src="public/js/owl.js"></script>
+    <script src="public/js/slick.js"></script>
+    <script src="public/js/isotope.js"></script>
+  <script src="public/js/accordions.js"></script>
   </head>
+
 
   <body>
     <!-- ***** Preloader Start ***** -->

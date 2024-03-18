@@ -22,14 +22,21 @@ class Product
         $this->database = $database;
     }
 
-
-    public function select($sql, $params = []): array
+    /**
+     * @param array<mixed> $params
+     * @return array<mixed>
+     */
+    public function select(string $sql, array $params = []): array
     {
         $stmt = $this->database->query($sql, $params);
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public function insert($table, $data)
+    /**
+     * @param array<mixed> $data
+     *
+     */
+    public function insert(string $table, array $data = []): void
     {
         $columns = implode(", ", array_keys($data));
         $values = ":" . implode(", :", array_keys($data));
