@@ -1,10 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Config\Payment\Interfaces;
 
 interface PaymentProviderInterface
 {
-    public function getProviderCredentials();
+    /**
+     * @return array<mixed>
+     */
+    public function getProviderCredentials(): array;
 
-    public function getPaymentProvider();
+    /**
+     * Get the Payment Provider
+     *
+     * @return static
+     */
+    public function getPaymentProvider(): self;
 }

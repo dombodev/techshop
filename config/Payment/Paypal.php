@@ -22,7 +22,7 @@ class Paypal implements PaymentProviderInterface
     /**
      * Generate access token via Paypal's REST API call
      */
-    private function generateAccessToken(string $clientID, string $clientSecret)
+    private function generateAccessToken(string $clientID, string $clientSecret): string
     {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, 'https://api-m.sandbox.paypal.com/v1/oauth2/token');
@@ -37,7 +37,6 @@ class Paypal implements PaymentProviderInterface
 
         $response = curl_exec($ch);
         $responseArr = json_decode($response, true);
-        $accessToken = $responseArr['access_token'];
 
         curl_close($ch);
         return $responseArr['access_token'];
@@ -46,7 +45,7 @@ class Paypal implements PaymentProviderInterface
     /**
      * Get client/seller credentials for Paypal's FE-SDK API calls
      */
-    public function getProviderCredentials()
+    public function getProviderCredentials(): array
     {
         return [
             'access_token' => $this->accessToken,
@@ -56,7 +55,12 @@ class Paypal implements PaymentProviderInterface
         ];
     }
 
-    public function getPaymentProvider()
+    /**
+     * {@inheritdoc}
+     *
+     * @return static
+     */
+    public function getPaymentProvider(): self
     {
         return $this;
     }

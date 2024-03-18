@@ -108,7 +108,7 @@
                     <p class="text-start text-md-center"
                       id="product_total_<?php echo htmlspecialchars($item['id'], ENT_QUOTES); ?>">
                       <strong>&euro;
-                        <?php echo number_format(htmlspecialchars($item['product_total'], ENT_QUOTES), 2, '.', ',') ; ?>
+                        <?php echo htmlspecialchars($item['product_total'], ENT_QUOTES) ; ?>
                       </strong>
                     </p>
                     <!-- Price -->
@@ -168,12 +168,7 @@
                 </div>
                 <span class="cart_price_total">
                   <strong>&euro;
-                    <?php echo number_format(
-                        htmlspecialchars($_SESSION['cart']['cart_price_total'], ENT_QUOTES),
-                        2,
-                        '.',
-                        ','
-                    ); ?>
+                    <?php echo htmlspecialchars($_SESSION['cart']['cart_price_total'], ENT_QUOTES); ?>
                 </strong>
               </span>
               </li>

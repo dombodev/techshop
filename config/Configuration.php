@@ -12,7 +12,7 @@ class Configuration
      * @param bool $enable
      * Enable or disable debugging
      */
-    protected static function errorReporting(bool $enable)
+    protected static function errorReporting(bool $enable): void
     {
         if ($enable === true) {
             ini_set("log_errors", 1);
@@ -28,8 +28,9 @@ class Configuration
 
     /**
      * List all available environments
+     * @return array<mixed>
      */
-    protected static function environments()
+    protected static function environments(): array
     {
         $available = [
             'DEV'   => 'development',
@@ -43,7 +44,7 @@ class Configuration
      * @param string $environment
      * Set the environment to use
      */
-    public static function setEnv(string $environment)
+    public static function setEnv(string $environment): void
     {
         // Environment setup
         if (!array_key_exists($environment, self::environments())) {
@@ -61,7 +62,7 @@ class Configuration
         self::setSession(true);
     }
 
-    private static function setSession(bool $enabled)
+    private static function setSession(bool $enabled): void
     {
         if ($enabled && session_status() !== PHP_SESSION_ACTIVE) {
             session_start();

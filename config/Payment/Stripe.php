@@ -8,7 +8,7 @@ class Stripe implements PaymentProviderInterface
 {
     private string $privateKey;
 
-    private string $paymentIntentSecretKey;
+    private ?string $paymentIntentSecretKey;
 
     public function __construct()
     {
@@ -19,27 +19,29 @@ class Stripe implements PaymentProviderInterface
         $this->privateKey = 'YOUR_PRIVATE_KEY_HERE';
     }
 
-    public function getProviderCredentials()
+    public function getProviderCredentials(): array
     {
-        return 'stripe';
+        return [
+            'privateKey' => $this->privateKey
+        ];
     }
 
-    public function getPaymentProvider()
+    /**
+     * {@inheritdoc}
+     *
+     * @return static
+     */
+    public function getPaymentProvider(): self
     {
         return $this;
     }
 
-    public function getPrivateKey()
-    {
-        return $this->privateKey;
-    }
-
-    public function setPaymentIntentSecretKey($secretKey)
+    public function setPaymentIntentSecretKey(?string $secretKey): void
     {
         $this->paymentIntentSecretKey = $secretKey;
     }
 
-    public function getPaymentIntentSecretKey()
+    public function getPaymentIntentSecretKey(): ?string
     {
         return $this->paymentIntentSecretKey;
     }

@@ -28,39 +28,52 @@
     <div class="latest-products">
       <div class="container">
         <div class="row">
-        <?php foreach ($data as $key => $product) : ?>
-          <div class="col-md-4">
-            <div class="product-item">
-              <div class="thumb-container">
-                <img src="<?php echo htmlspecialchars($product['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="">
-                <div class="hover-effect">
-                  <div class="hover-content">
-                    <ul class="social-icons">
-                      <li><a href="#" id="product_<?php echo htmlspecialchars($product['id'], ENT_QUOTES, 'UTF-8'); ?>"
-                          data-product="<?php echo htmlspecialchars(json_encode($product), ENT_QUOTES, 'UTF-8') ?>">
-                            <i class="fa fa-solid fa-cart-plus fa-2x"></i>
-                          </a>
-                      </li>
-                    </ul>
+          <?php if (isset($data) && !empty($data)) : ?>
+              <?php foreach ($data as $key => $product) : ?>
+                <div class="col-md-4">
+                  <div class="product-item">
+                    <div class="thumb-container">
+                      <img src="<?php echo htmlspecialchars($product['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="">
+                      <div class="hover-effect">
+                        <div class="hover-content">
+                          <ul class="social-icons">
+                            <li>
+                              <a href="#" id="product_<?php
+                                echo htmlspecialchars($product['id'], ENT_QUOTES, 'UTF-8');
+                                ?>"
+                                data-product="<?php
+                                  echo htmlspecialchars(json_encode($product), ENT_QUOTES, 'UTF-8');
+                                ?>">
+                                  <i class="fa fa-solid fa-cart-plus fa-2x"></i>
+                                </a>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="down-content">
+                      <a href="#"><h4><?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?></h4></a>
+                      <h6>&euro;
+                        <?php echo number_format(
+                            (float) htmlspecialchars($product['price'], ENT_QUOTES, 'UTF-8'),
+                            2,
+                            '.',
+                            ','
+                        );
+                        ?>
+                      </h6>
+                      <p><?php echo htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8'); ?> </p>
+                      <ul class="stars">
+                        <?php $counter = rand(1, 5); for ($i = 1; $i <= $counter; $i++) {
+                              echo '<li><i class="fa fa-star"></i></li>';
+                        } ?>
+                      </ul>
+                      <span><?php echo 'Reviews (' . $product['reviews'] . ')'; ?></span>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="down-content">
-                <a href="#"><h4><?php echo htmlspecialchars($product['name'], ENT_QUOTES, 'UTF-8'); ?></h4></a>
-                <h6>&euro;
-                  <?php echo number_format(htmlspecialchars($product['price'], ENT_QUOTES, 'UTF-8'), 2, '.', ','); ?>
-                </h6>
-                <p><?php echo htmlspecialchars($product['description'], ENT_QUOTES, 'UTF-8'); ?> </p>
-                <ul class="stars">
-                  <?php $counter = rand(1, 5); for ($i = 1; $i <= $counter; $i++) {
-                        echo '<li><i class="fa fa-star"></i></li>';
-                  } ?>
-                </ul>
-                <span><?php echo 'Reviews (' . $product['reviews'] . ')'; ?></span>
-              </div>
-            </div>
-          </div>
-        <?php endforeach; ?>
+              <?php endforeach; ?>
+          <?php endif; ?>
         </div>
       </div>
     </div>
@@ -89,12 +102,11 @@
                 <li><a href="#">Vanilla PHP implementation following MVC pattern</a></li>
                 <li><a href="#">Using Composer as dependency manager, autoloading, custom ENV configurations</a></li>
                 <li><a href="#">Utilizing SESSION, Dependency Injection, SOLID Principles,
-                   Routing with single access point,
-                   PHPCS, PHPUnit
+                   Routing with single access point
                 </a></li>
                 <li><a href="#">Paypal API Payments Integration</a></li>
                 <li><a href="#">Stripe API Payments Integration</a></li>
-                <li><a href="#"></a></li>
+                <li><a href="#">Utilizing PHPcs, PHPUnit, PHPStan</a></li>
               </ul>
             </div>
           </div>

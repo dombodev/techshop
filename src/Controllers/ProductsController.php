@@ -33,19 +33,19 @@ class ProductsController
         return new ProductView('home', $products);
     }
 
-    public function addProduct()
+    public function addProduct(): bool|string
     {
         $this->cart->add($_POST['product']);
 
         return json_encode($_SESSION);
     }
 
-    public function updateCart()
+    public function updateCart(): bool|string
     {
         return json_encode($this->cart->update($_POST));
     }
 
-    public function deleteProduct()
+    public function deleteProduct(): bool|string
     {
         return json_encode($this->cart->delete($_POST));
     }
@@ -55,7 +55,7 @@ class ProductsController
         return new ProductView('cart');
     }
 
-    public function paypalCheckout()
+    public function paypalCheckout(): ProductView
     {
         $this->paymentProvider = new Paypal();
         $this->cart->setPaymentProvider($this->paymentProvider);
@@ -65,15 +65,14 @@ class ProductsController
         ]);
     }
 
-    public function stripeCheckout()
+    public function stripeCheckout(): bool|string|ProductView
     {
         $this->paymentProvider = new Stripe();
         $this->cart->setPaymentProvider($this->paymentProvider);
 
-        $stripePrivateKey = $this->cart->getPaymentProvider()->getPrivateKey();
+        // $stripePrivateKey = $this->cart->getPaymentProvider()->getProviderCredentials()['privateKey'];
+        $stripePrivateKey = $this->cart->cartGetPaymentProvider()->getProviderCredentials()['privateKey'];
         $stripeSDK = new \Stripe\StripeClient($stripePrivateKey);
-            $stripeSDK = new \Stripe\StripeClient($stripePrivateKey);
-
 
         try {
             // default min value for {amount} is 500 cents
@@ -92,31 +91,7 @@ class ProductsController
             ]);
 
             // clientSecret for stripe.js
-            $this->cart->getPaymentProvider()->setPaymentIntentSecretKey($paymentIntent->client_secret);
-        } catch (\Error $e) {
-            http_response_code(500);
-            echo json_encode(['error' => $e->getMessage()]);
-        }
-
-        $stripePrivateKey = $this->cart->getPaymentProvider()->getPrivateKey();
-        $stripeSDK = new \Stripe\StripeClient($stripePrivateKey);
-
-        try {
-            // default min value for {amount} is 500 cents
-            $amount = $this->cart->getCart()['cart']['cart_price_total'] * 100  <= 0 ? 500 :
-                $this->cart->getCart()['cart']['cart_price_total'] * 100;
-
-            // Create a PaymentIntent with amount and currency
-            $paymentIntent = $stripeSDK->paymentIntents->create([
-                'amount' => (int) $amount,
-                'currency' => 'eur',
-                'automatic_payment_methods' => [
-                    'enabled' => true,
-                ],
-            ]);
-
-             // clientSecret for stripe.js
-            $this->cart->getPaymentProvider()->setPaymentIntentSecretKey($paymentIntent->client_secret);
+            $this->cart->cartGetPaymentProvider()->setPaymentIntentSecretKey($paymentIntent->client_secret);
         } catch (\Error $e) {
             http_response_code(500);
             echo json_encode(['error' => $e->getMessage()]);
@@ -127,7 +102,7 @@ class ProductsController
         ]);
     }
 
-    public function paymentCompleted()
+    public function paymentCompleted(): void
     {
         $this->cart->paymentCompleted();
     }

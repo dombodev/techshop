@@ -4,8 +4,13 @@ namespace App\Views;
 
 class ProductView
 {
+    /** @var array<mixed> $data */
     private array $data;
     private string $view;
+
+    /**
+     * @param array<mixed> $data
+     */
     public function __construct(string $view, array $data = [])
     {
         $this->view = $view;
@@ -14,7 +19,10 @@ class ProductView
         $this->renderView($this->view, $this->data);
     }
 
-    private function renderView($view, $data)
+    /**
+     * @param array<mixed> $data
+     */
+    private function renderView(string $view, array $data): void
     {
         switch ($view) {
             case 'home':

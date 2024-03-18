@@ -13,7 +13,7 @@ class Router
     /** @var Cart $cart */
     private Cart $cart;
 
-    public function route()
+    public function route(): void
     {
         $this->cart = new Cart();
         $this->productsController = new ProductsController($this->cart);
