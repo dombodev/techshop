@@ -20,9 +20,12 @@ final class CartTest extends TestCase
         $this->paymentProvider = new Paypal();
     }
 
+    /**
+     * @param array<mixed> $post
+     */
     #[DataProvider('postProvider')]
     #[TestDox('Test post array is passed')]
-    public function testUpdate(array $post)
+    public function testUpdate(array $post): void
     {
         // Check if the post array is passed
         $this->assertIsArray($post);
@@ -37,9 +40,12 @@ final class CartTest extends TestCase
             false, 'Product ID should not be empty or negative');
     }
 
+    /**
+     * @param array<mixed> $post
+     */
     #[DataProvider('postProvider')]
     #[TestDox('Test delete id is passed')]
-    public function testDelete(array $post)
+    public function testDelete(array $post): void
     {
         // Check if the post array is passed
         $this->assertIsArray($post);
@@ -52,7 +58,7 @@ final class CartTest extends TestCase
             false, 'Product ID should not be empty or negative');
     }
 
-    public function testSetPaymentProvider()
+    public function testSetPaymentProvider(): void
     {
         $this->assertInstanceOf(
             PaymentProviderInterface::class,
@@ -63,9 +69,9 @@ final class CartTest extends TestCase
 
     /**
      * Data provider
-     * @return array
+     * @return array<mixed>
      */
-    public static function postProvider()
+    public static function postProvider(): array
     {
         return [
             'Data Set 1: ' => [
