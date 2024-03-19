@@ -142,7 +142,7 @@ class Cart
     /**
      * Cart checkout
      */
-    public function setPaymentProvider(PaymentProviderInterface $provider)
+    public function setPaymentProvider(PaymentProviderInterface $provider): PaymentProviderInterface
     {
         return $this->paymentProvider = $provider;
     }
@@ -151,7 +151,7 @@ class Cart
      *
      * @return Stripe|Paypal
      */
-    public function cartGetPaymentProvider(): PaymentProviderInterface
+    public function cartGetPaymentProvider(): Stripe|Paypal
     {
         // var_dump($this->paymentProvider->getPaymentProvider());
         return $this->paymentProvider->getPaymentProvider();

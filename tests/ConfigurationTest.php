@@ -10,9 +10,12 @@ use PHPUnit\Framework\TestCase;
 
 final class ConfigurationTest extends TestCase
 {
+    /**
+     * @param array<mixed> $environments
+     */
     #[DataProvider('getEnvironments')]
     #[TestDox('Test available environments array is passed')]
-    public function testSetEnv(array $environments)
+    public function testSetEnv(array $environments): void
     {
         // Test available environments array is passed
         $this->assertIsArray($environments);
@@ -25,9 +28,9 @@ final class ConfigurationTest extends TestCase
 
     /**
      * DataProvider environments
-     * @return array
+     * @return array<mixed>
      */
-    public static function getEnvironments()
+    public static function getEnvironments(): array
     {
         return [
             'environments_1' => [
