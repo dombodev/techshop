@@ -1,0 +1,47 @@
+name: techshop
+
+services:
+  techshop_php_apache:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: techshop_php_apache
+    container_name: techshop_php_apache
+    restart: unless-stopped
+    environment:
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - DB_CONNECTION=${DB_CONNECTION}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+    ports:
+      - 8008:80
+    depends_on:
+      - mysql
+    networks:
+      - techshop_network
+
+  mysql:
+    build:
+      context: ./_mysql
+      dockerfile: Dockerfile
+    container_name: techshop_mysql
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+    # ports:
+    #   - 3306:3306
+    volumes:
+      - techshop_mysql:/var/lib/mysql
+    networks:
+      - techshop_network
+
+volumes:
+  techshop_mysql:
+
+networks:
+  techshop_network:
