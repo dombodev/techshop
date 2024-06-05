@@ -19,10 +19,10 @@
     </li>
     <li>
       <a href="#getting-started">Getting Started</a>
-      <ul>        
+      <ul>
         <li><a href="#installation">Installation</a></li>
       </ul>
-    </li>    
+    </li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ol>
@@ -74,24 +74,35 @@
 The project ...
 
 ### Prerequisites
- <ul>        
+ <ul>
     <li><strong>PHP > 8.2</strong></li>
     <li><strong>MySQL > 8.0</strong></li>
     <li><strong>Apache | Nginx</strong></li>
-    
+
   </ul>
 
 ### Installation
+1. **Clone the repository**: into your local machine server directory /techshop
+- [git clone https://gitlab.com/dobodev/dpix/](https://gitlab.com/dobodev/techshop)
+2. **Navigate to the project directory**:
+- cd techshop
+3. Rename the file [.env.example] => [.env]
+4. Set the correct environment variables into the [.env] file
 
-1. Clone the repo   
-   https://gitlab.com/dobodev/techshop
-2. Use database.sql to create the simple DB table with the required structure and create some records in it
-3. Run your local server in the app root directory
-4. Run composer dump-autolad, so we can use the composer's autoloader for our classes
-5. Using Paypal or Stripe needs your account private keys to be setted in the corresponding Classes into Payment folder
+### localhost || VM
+**Database Setup**:
+
+**Install Prerequisites**
+- Run composer dump-autolad, so we can use the composer's autoloader for our classes
+
+**Serve the app**
+-- Run your local server in the app root directory
+
+### Dockerize (assuming the host machine has installed Docker Engine && || Docker Desktop)
+- **docker compose up --build**
+- *(default run setup): go to  http://localhost:8008/*
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
-
 
 <!-- ACKNOWLEDGMENTS -->
 ## Acknowledgments
@@ -107,7 +118,7 @@ The project ...
 [Bootstrap.com]: https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white
 [Bootstrap-url]: https://getbootstrap.com
 [JQuery.com]: https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white
-[JQuery-url]: https://jquery.com 
+[JQuery-url]: https://jquery.com
 [JavaScript.org]: https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black
 [JavaScript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
 [Paypal.com]: https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white

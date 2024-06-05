@@ -12,8 +12,9 @@ class Paypal implements PaymentProviderInterface
     private string $request_id;
     public function __construct()
     {
-        $this->clientID = 'YOUR_CLIENT_ID_HERE';
-        $this->clientSecret = 'YOUR_CLIENT_SECRET_HERE';
+        $this->clientID = getenv('PAYPAL_CLIENT_ID') !== false ? getenv('PAYPAL_CLIENT_ID') : $_ENV['PAYPAL_CLIENT_ID'];
+        $this->clientSecret = getenv('PAYPAL_CLIENT_SECRET') !== false ?
+        getenv('PAYPAL_CLIENT_SECRET') : $_ENV['PAYPAL_CLIENT_SECRET'];
         $this->request_id = uniqid('');
 
         $this->accessToken = $this->generateAccessToken($this->clientID, $this->clientSecret);

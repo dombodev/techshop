@@ -15,8 +15,8 @@ class Stripe implements PaymentProviderInterface
         // Keep your Stripe API key protected by including it as an environment variable
         // or in a private script that does not publicly expose the source code.
 
-        // This is your test secret API key.
-        $this->privateKey = 'YOUR_PRIVATE_KEY_HERE';
+        $this->privateKey = getenv('STRIPE_PRIVATE_KEY') !== false ? getenv('STRIPE_PRIVATE_KEY') :
+            $_ENV['STRIPE_PRIVATE_KEY'];
     }
 
     public function getProviderCredentials(): array
