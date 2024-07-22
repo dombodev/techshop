@@ -1,0 +1,26 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect all requests to the public folder
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Deny directory listing
+Options -Indexes
+
+# Exclude static assets from redirection
+RewriteCond %{REQUEST_URI} !^/public/(css|js|images|fonts|videos)/ [NC]
+
+# Redirect forbidden directories to index.php
+RewriteRule ^(private|classes|_apache|_mysql|config|src|tests|vendor)/ index.php [L]
+
+# Deny access to certain file types
+<FilesMatch "\.(ini|log|sh|sql|gitignore|env|htaccess|md|json|lock|yaml|xml|dist|neon|php~|phps|php5|php7|php8)$">
+    Require all denied
+</FilesMatch>
+
+# Prevent accessing specific file
+<FilesMatch ^(Dockerfile)$>
+    Require all denied
+</FilesMatch>
