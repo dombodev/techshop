@@ -4,12 +4,12 @@ namespace App\Controllers;
 
 use App\Models\Product;
 use App\Views\ProductView;
-use Config\Database;
-use Config\TestDatabase;
+use App\Classes\Database;
+use App\Classes\TestDatabase;
 use App\Classes\Cart;
-use Config\Payment\Interfaces\PaymentProviderInterface;
-use Config\Payment\Paypal;
-use Config\Payment\Stripe;
+use App\Payments\Interfaces\PaymentProviderInterface;
+use App\Payments\Paypal;
+use App\Payments\Stripe;
 
 class ProductsController
 {

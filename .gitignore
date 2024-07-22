@@ -1,6 +1,7 @@
-vendor/
-node_modules
+.env
+.phpcs.xml
 phpstan.neon
 
-.env
+vendor/
 .git/
+.phpunit.cache

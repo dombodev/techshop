@@ -26,16 +26,16 @@ class ProductView
     {
         switch ($view) {
             case 'home':
-                require_once('resources/views/layouts/home.php');
+                require_once $_ENV['APP_VIEWS_PATH'] . '/layouts/home.php' ;
                 break;
             case 'cart':
-                require_once('resources/views/layouts/cart.php');
+                require_once $_ENV['APP_VIEWS_PATH'] . '/layouts/cart.php' ;
                 break;
             case 'checkout':
-                require_once('resources/views/layouts/checkout.php');
+                require_once $_ENV['APP_VIEWS_PATH'] . '/layouts/checkout.php' ;
                 break;
             default:
-                require_once('resources/views/layouts/home.php');
+                require_once $_ENV['APP_VIEWS_PATH'] . '/layouts/home.php' ;
                 break;
         }
     }

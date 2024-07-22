@@ -2,9 +2,9 @@
 
 namespace App\Classes;
 
-use Config\Payment\Interfaces\PaymentProviderInterface;
-use Config\Payment\Paypal;
-use Config\Payment\Stripe;
+use App\Payments\Interfaces\PaymentProviderInterface;
+use App\Payments\Paypal;
+use App\Payments\Stripe;
 
 class Cart
 {

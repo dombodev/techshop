@@ -1,8 +1,8 @@
 <?php
 
-namespace Config\Payment;
+namespace App\Payments;
 
-use Config\Payment\Interfaces\PaymentProviderInterface;
+use App\Payments\Interfaces\PaymentProviderInterface;
 
 class Paypal implements PaymentProviderInterface
 {

@@ -2,8 +2,7 @@
 
 namespace App\Models;
 
-use Config\Database;
-use DateTime;
+use App\Classes\Database;
 
 class Product
 {
@@ -14,7 +13,7 @@ class Product
     protected string $image;
     protected int $reviews;
     protected float $rating;
-    protected DateTime $createTime;
+    // protected DateTime $createTime;
 
     private Database $database;
     public function __construct(Database $database)

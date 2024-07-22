@@ -1,13 +1,22 @@
 {
+    "name": "dobodev/techshop",
+    "description": "E-commerce Payment System",
+    "license": "MIT",
+    "type": "application",
+    "authors": [
+        {
+            "name": "Doychin Borisov",
+            "email": "doychin.borisov.dev@gmail.com"
+        }
+    ],
     "autoload": {
         "psr-4": {
-            "Config\\": "config/",
-            "Config\\Payment\\Interfaces\\": "config/Payment/Interfaces",
-            "Config\\Payment\\": "config/Payment",
-            "App\\Controllers\\": "src/Controllers/",
-            "App\\Models\\": "src/Models/",
-            "App\\Views\\": "src/Views/",
-            "App\\Classes\\": "src/Classes/",
+            "App\\Classes\\": "app/Classes/",
+            "App\\Controllers\\": "app/Controllers/",
+            "App\\Models\\": "app/Models/",
+            "App\\Payments\\": "app/Payments",
+            "App\\Payments\\Interfaces\\": "app/Payments/Interfaces",
+            "App\\Views\\": "app/Views/",
             "App\\Tests\\": "tests/"
         }
     },
