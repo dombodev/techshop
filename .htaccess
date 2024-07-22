@@ -1,28 +1,26 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Redirect access to any hidden files or directories (those starting with a dot) to index.php
-    RewriteRule ^\. index.php [L]
-
-    # Redirect access to specific sensitive files to index.php
-    RewriteCond %{REQUEST_URI} ^/(composer\.json|composer\.lock|\.env|phpunit\.xml|artisan|server\.php|.*\.(log|ini|sh|inc|swp|sql|bak|old|tpl|dist|md))$ [NC]
-    RewriteRule ^ index.php [L]
-
-    # Protect specific directories from being listed or accessed and redirect to index.php
-    RewriteCond %{REQUEST_URI} ^/(application/config|application/logs|storage|vendor|node_modules|public/.*\.(git|svn))$ [NC]
-     RewriteCond %{REQUEST_URI} ^(config|_apache) [NC]
-    #  RewriteCond %{REQUEST_URI} ^/training.local/(config|_apache|techshop/config|techshop/_apache) [NC]
-    RewriteRule ^ index.php [L]
-
-    # Redirect all requests to index.php except for valid files and directories
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ index.php [L]
+    # Redirect all requests to the public folder
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
-# Deny access to specific file types and hidden files
-<FilesMatch "(\.(bak|old|tpl|dist|log|ini|sh|inc|sql|swp|env|json|lock)|^\.|^#)">
-    Order allow,deny
-    Deny from all
-    Satisfy all
+# Deny directory listing
+Options -Indexes
+
+# Exclude static assets from redirection
+RewriteCond %{REQUEST_URI} !^/public/(css|js|images|fonts|videos)/ [NC]
+
+# Redirect forbidden directories to index.php
+RewriteRule ^(private|classes|_apache|_mysql|config|src|tests|vendor)/ index.php [L]
+
+# Deny access to certain file types
+<FilesMatch "\.(ini|log|sh|sql|gitignore|env|htaccess|md|json|lock|yaml|xml|dist|neon|php~|phps|php5|php7|php8)$">
+    Require all denied
+</FilesMatch>
+
+# Prevent accessing specific file
+<FilesMatch ^(Dockerfile)$>
+    Require all denied
 </FilesMatch>

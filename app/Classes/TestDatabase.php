@@ -1,8 +1,6 @@
 <?php
 
-namespace Config;
-
-use PDO;
+namespace App\Classes;
 
 class TestDatabase extends Database
 {

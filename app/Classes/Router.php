@@ -1,6 +1,6 @@
 <?php
 
-namespace Config;
+namespace App\Classes;
 
 use App\Controllers\ProductsController;
 use App\Classes\Cart;
@@ -18,9 +18,9 @@ class Router
         $this->cart = new Cart();
         $this->productsController = new ProductsController($this->cart);
 
-        #####
+        #########
         ### Ajax requests
-        #####
+        #########
         if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest') {
             header('Content-Type: application/json; charset=utf-8');
             parse_str($_SERVER['QUERY_STRING'], $queryString);
@@ -41,7 +41,7 @@ class Router
                     exit();
             }
         } else {
-            include('resources/views/includes/header.php'); // header inc
+            include $_ENV['APP_VIEWS_PATH'] . '/includes/header.php'; // header inc
 
             $page = $_GET['page'] ?? null;
             if (!is_null($page)) {
@@ -66,7 +66,7 @@ class Router
                 $this->productsController->index();
             }
 
-            include('resources/views/includes/footer.php'); // footer inc
+            include $_ENV['APP_VIEWS_PATH'] . '/includes/footer.php'; // footer inc
         }
     }
 }

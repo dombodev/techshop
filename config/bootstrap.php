@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+// Session
+session_start();
+
+// Autoloader
+require __DIR__ . '/../vendor/autoload.php';
+
+// Dotenv
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
+$dotenv->load();
+
+// Dev environment error reporting
+if ($_ENV['APP_ENV'] === 'DEV') {
+    ini_set('display_errors', 1);
+    ini_set('display_startup_errors', 1);
+    error_reporting(E_ALL);
+}

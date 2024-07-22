@@ -1,6 +1,6 @@
 <?php
 
-namespace Config;
+namespace App\Classes;
 
 use Config\Database;
 

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Models;
-
 use Config\Database;
 use DateTime;
 
@@ -22,22 +20,13 @@ class Product
         $this->database = $database;
     }
 
-    /**
-     * @param array<mixed> $params
-     * @return array<mixed>
-     */
-    public function select(string $sql, array $params = []): array
-    {
+    
+    public function select($sql, $params = []) {
         $stmt = $this->database->query($sql, $params);
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
-
-    /**
-     * @param array<mixed> $data
-     *
-     */
-    public function insert(string $table, array $data = []): void
-    {
+    
+    public function insert($table, $data) {
         $columns = implode(", ", array_keys($data));
         $values = ":" . implode(", :", array_keys($data));
 

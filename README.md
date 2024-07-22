@@ -6,6 +6,7 @@
   <p align="center"></p>
 </div>
 
+<h3 align="center">E-commerce web application with Payment integration</h3>
 
 <!-- TABLE OF CONTENTS -->
 <details open>

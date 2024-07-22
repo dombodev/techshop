@@ -1,42 +1,32 @@
 <?php
-
 namespace App\Views;
 
 class ProductView
 {
-    /** @var array<mixed> $data */
-    private array $data;
+    private array $products;
     private string $view;
-
-    /**
-     * @param array<mixed> $data
-     */
-    public function __construct(string $view, array $data = [])
+    public function __construct(string $view, array $products=[])
     {
         $this->view = $view;
-        $this->data = $data;
+        $this->products = $products;
 
-        $this->renderView($this->view, $this->data);
+        $this->renderView($this->view, $this->products);
     }
 
-    /**
-     * @param array<mixed> $data
-     */
-    private function renderView(string $view, array $data): void
+    private function renderView($view, $products)
     {
         switch ($view) {
-            case 'home':
+            case 'home' : 
                 require_once('resources/views/layouts/home.php');
                 break;
-            case 'cart':
+            case 'cart': 
                 require_once('resources/views/layouts/cart.php');
                 break;
-            case 'checkout':
+            case 'checkout': 
                 require_once('resources/views/layouts/checkout.php');
-                break;
-            default:
-                require_once('resources/views/layouts/home.php');
                 break;
         }
     }
+
+
 }

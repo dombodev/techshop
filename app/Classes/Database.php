@@ -1,8 +1,6 @@
 <?php
 
-namespace Config;
-
-use PDOStatement;
+namespace App\Classes;
 
 class Database
 {
@@ -55,7 +53,7 @@ class Database
      * @param string $sql query
      * @param array<mixed> $params extra parameters
      */
-    public function query(string $sql, array $params = []): PDOStatement
+    public function query(string $sql, array $params = []): \PDOStatement
     {
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($params);

@@ -44,7 +44,7 @@
         <!-- Paypal -->
 <?php if (
     isset($data['cartObj']) &&
-    $data['cartObj']->cartGetPaymentProvider() instanceof \Config\Payment\Paypal
+    $data['cartObj']->cartGetPaymentProvider() instanceof \App\Payments\Paypal
 ) : ?>
     <?php if (isset($_SESSION['cart']['items']) && !empty($_SESSION['cart']['items'])) : ?>
       <!-- Include the PayPal JavaScript SDK -->
@@ -128,10 +128,10 @@
     <?php endif; ?>
 <?php endif; ?>
 
-      <!-- Stripe -->
+<!-- Stripe -->
 <?php if (
     isset($data['cartObj']) &&
-    $data['cartObj']->cartGetPaymentProvider() instanceof \Config\Payment\Stripe
+    $data['cartObj']->cartGetPaymentProvider() instanceof \App\Payments\Stripe
 ) : ?>
     <?php if (isset($_SESSION['cart']['items']) && !empty($_SESSION['cart']['items'])) : ?>
       <script src="https://js.stripe.com/v3/"></script>
