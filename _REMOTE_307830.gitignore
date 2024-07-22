@@ -1,0 +1,7 @@
+.env
+.phpcs.xml
+phpstan.neon
+
+vendor/
+.git/
+.phpunit.cache
