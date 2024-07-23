@@ -10,7 +10,6 @@ class TestDatabase extends Database
     private string $password;
     private string $database;
     private string $port;
-    private string $charset;
 
     public function __construct()
     {
@@ -21,8 +20,7 @@ class TestDatabase extends Database
         $this->password = getenv('MYSQL_PASSWORD') !== false ? getenv('MYSQL_PASSWORD') : $_ENV['DB_PASSWORD'];
         $this->database = getenv('MYSQL_DATABASE') !== false ? getenv('MYSQL_DATABASE') : $_ENV['DB_DATABASE'];
         $this->port = getenv('DB_PORT') !== false ? getenv('DB_PORT') : $_ENV['DB_PORT'];
-        // $this->charset = 'utf8';
-        // var_dump($this->username);
+
         parent::__construct($this->driver, $this->host, $this->username, $this->password, $this->database, $this->port);
     }
 }

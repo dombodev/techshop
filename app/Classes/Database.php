@@ -38,7 +38,10 @@ class Database
      */
     private function connect(): void
     {
-        $dsn = "{$this->driver}:host={$this->host};dbname={$this->database};port={$this->port};charset={$this->charset}";
+        $dsn = "{$this->driver}:host={$this->host};
+            dbname={$this->database};
+            port={$this->port};
+            charset={$this->charset}";
 
         try {
             $this->pdo = new \PDO($dsn, $this->username, $this->password);
