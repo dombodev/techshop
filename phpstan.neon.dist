@@ -1,4 +1,13 @@
 parameters:
     level: 6
     paths:
-        - tests
+        - app
+        - config
+        - public
+        - resources
+    excludePaths:
+        analyse:
+            - /vendor
+            - /node_modules
+    bootstrapFiles:
+        - config/bootstrap.php

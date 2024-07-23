@@ -2,7 +2,7 @@
 * {
     box-sizing: border-box;
   }
-  
+
   /* body {
     font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
@@ -13,7 +13,7 @@
     height: 100vh;
     width: 100vw;
   } */
-  
+
   form {
     width: 30vw;
     min-width: 500px;
@@ -23,11 +23,11 @@
     border-radius: 7px;
     padding: 40px;
   }
-  
+
   .hidden {
     display: none;
   }
-  
+
   #payment-message {
     color: rgb(105, 115, 134);
     font-size: 16px;
@@ -35,11 +35,11 @@
     padding-top: 12px;
     text-align: center;
   }
-  
+
   #payment-element {
     margin-bottom: 24px;
   }
-  
+
   /* Buttons and links */
   button {
     background: #5469d4;
@@ -63,7 +63,7 @@
     opacity: 0.5;
     cursor: default;
   }
-  
+
   /* spinner/processing state, errors */
   .spinner,
   .spinner:before,
@@ -112,7 +112,7 @@
     -webkit-animation: loading 2s infinite ease;
     animation: loading 2s infinite ease;
   }
-  
+
   @-webkit-keyframes loading {
     0% {
       -webkit-transform: rotate(0deg);
@@ -133,7 +133,7 @@
       transform: rotate(360deg);
     }
   }
-  
+
   @media only screen and (max-width: 600px) {
     form {
       width: 80vw;

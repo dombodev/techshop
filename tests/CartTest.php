@@ -7,8 +7,8 @@ namespace App\Tests;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
-use Config\Payment\Interfaces\PaymentProviderInterface;
-use Config\Payment\Paypal;
+use App\Payments\Interfaces\PaymentProviderInterface;
+use App\Payments\Paypal;
 
 final class CartTest extends TestCase
 {

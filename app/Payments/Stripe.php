@@ -19,9 +19,7 @@ class Stripe implements PaymentProviderInterface
     }
 
     /**
-     * {@inheritdoc}
-     *
-     * @return static
+     * @return array{'privateKey': string}
      */
     public function getProviderCredentials(): array
     {

@@ -148,8 +148,7 @@
         </button>
         <!-- <div id="payment-message" class="hidden"></div> -->
       </form>
-    <?php endif; ?>
-<?php endif; ?>
+
       <div id="payment-message" class="hidden"></div>
       <div id="client-secret" class="hidden" data-client-secret=
         "<?php echo isset($data['cartObj']) ?
@@ -157,6 +156,9 @@
           null;
         ?>">
       </div>
+    <?php endif; ?>
+<?php endif; ?>
+
     </div>
 
     </div>

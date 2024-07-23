@@ -96,6 +96,7 @@ class Cart
                     );
             }
         }
+
         return $_SESSION;
     }
 
@@ -125,6 +126,7 @@ class Cart
 
             return $_SESSION;
         }
+
         return json_encode(['error' => 'unknown product identifier, or session cart is empty']);
     }
 
@@ -149,11 +151,10 @@ class Cart
 
     /**
      *
-     * @return Stripe|Paypal
+     * @return Paypal|Stripe
      */
-    public function cartGetPaymentProvider(): Stripe|Paypal
+    public function cartGetPaymentProvider(): Paypal|Stripe
     {
-        // var_dump($this->paymentProvider->getPaymentProvider());
         return $this->paymentProvider->getPaymentProvider();
     }
 

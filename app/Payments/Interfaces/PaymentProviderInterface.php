@@ -2,6 +2,9 @@
 
 namespace App\Payments\Interfaces;
 
+use App\Payments\Paypal;
+use App\Payments\Stripe;
+
 interface PaymentProviderInterface
 {
     /**
@@ -12,7 +15,7 @@ interface PaymentProviderInterface
     /**
      * Get the Payment Provider
      *
-     * @return static
+     * @return Paypal|Stripe
      */
-    public function getPaymentProvider(): self;
+    public function getPaymentProvider(): Paypal|Stripe;
 }
