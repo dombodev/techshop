@@ -34,7 +34,7 @@ COPY . .
 # Copy custom Apache configuration file
 COPY ./_apache/apache_default.conf /etc/apache2/sites-available/000-default.conf
 
-# Install Laravel dependencies
+# Install Composer dependencies
 RUN composer install
 
 # Ensure the storage and bootstrap cache directories have the correct permissions
